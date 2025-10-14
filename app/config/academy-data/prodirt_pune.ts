@@ -43,6 +43,8 @@ export const PRODIRT_PUNE = {
       title: "Off-Road Introduction Clinic: (Beginner)",
       img: "/images/general/trials.jpeg",
       coursePayLink: "https://rzp.io/rzp/fvkXoMy1",
+      promotion: false,
+      promoNote: "",
       infoItems: [
         {
           question: "What i will learn?",
@@ -128,6 +130,8 @@ export const PRODIRT_PUNE = {
       title: "Intermediate Off-Road Clinic: Level 1",
       img: "/images/general/learning.jpeg",
       coursePayLink: "https://rzp.io/rzp/HkGlEktQ",
+      promotion: false,
+      promoNote: "",
       infoItems: [
         {
           question: "What i will learn?",
@@ -202,6 +206,8 @@ export const PRODIRT_PUNE = {
       title: "Kawasaki Off-Road Program",
       img: "/images/general/kawasaki.jpeg",
       coursePayLink: "https://rzp.io/rzp/Z1qwV3N",
+      promotion: true,
+      promoNote: `Ready for more? The Kawasaki Experience is your first step into the world of off-road riding. This program can be taken **only once** — after that, you’ll move on to the Level 1 Kawasaki Program to continue your training. (KLX 230RS rentals are available separately for Level 1 participants.)`,
       infoItems: [
         {
           question: "Basic Riding Techniques",
@@ -308,6 +314,8 @@ export const PRODIRT_PUNE = {
       title: "Open Practice Session",
       img: "/images/general/exp.jpg",
       coursePayLink: "https://rzp.io/rzp/qqgyU4g",
+      promotion: false,
+      promoNote: "",
       infoItems: [
         {
           question: "Who is eligible?",
@@ -356,6 +364,8 @@ export const PRODIRT_PUNE = {
       title: "Kids Clinic",
       img: "/images/general/individualfeed.jpg",
       coursePayLink: "https://rzp.io/rzp/qEA7yOc",
+      promotion: false,
+      promoNote: "",
       infoItems: [
         {
           question: "What will my kid learn and general eligibility?",
@@ -427,6 +437,8 @@ export const PRODIRT_PUNE = {
       title: "Flat Track PRO Clinic",
       img: "/images/general/driftskid.jpg",
       coursePayLink: "https://rzp.io/rzp/ShOiNAqO",
+      promotion: false,
+      promoNote: "",
       infoItems: [
         {
           question: "What i will learn?",
@@ -505,6 +517,8 @@ export const PRODIRT_PUNE = {
       title: "Adventure Membership",
       img: "/images/general/advmem.jpg",
       coursePayLink: "https://rzp.io/rzp/2XgOTKX",
+      promotion: false,
+      promoNote: "",
       infoItems: [
         {
           question: "Things Covered:",

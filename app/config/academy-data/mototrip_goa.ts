@@ -11,6 +11,8 @@ export const MOTOTRIP_GOA = {
     1: {
       title: "Off-Road Introduction Clinic: (Beginner)",
       img: "/images/general/trials.jpeg",
+      promotion: false,
+      promoNote: "",
       infoItems: [
         {
           question: "What i will learn?",
@@ -127,6 +129,8 @@ export const MOTOTRIP_GOA = {
     2: {
       title: "Intermediate Off-Road Clinic: Level 1",
       img: "/images/general/trials.jpeg",
+      promotion: false,
+      promoNote: "",
       infoItems: [
         {
           question: "What i will learn?",
@@ -228,6 +232,8 @@ export const MOTOTRIP_GOA = {
     3: {
       title: "Open Practice Session",
       img: "/images/general/trials.jpeg",
+      promotion: false,
+      promoNote: "",
       infoItems: [
         {
           question: "Who is eligible?",

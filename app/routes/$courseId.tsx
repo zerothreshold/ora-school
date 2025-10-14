@@ -4,6 +4,7 @@ import { useLoaderData } from "@remix-run/react";
 import { LOCATION } from "~/config/text_constants";
 import BookNow from "~/components/blobs/book-now";
 import { ArrowRight, ClockIcon, Dot, IndianRupee } from "lucide-react";
+import { mdToHtml } from "~/services/markdown-service";
 
 interface Ride {
   price: number;
@@ -34,6 +35,8 @@ type CourseData = {
   title: string;
   img: string;
   description: string;
+  promotion?: boolean;
+  promoNote?: string;
   infoItems: { question: string; listItem: boolean; info: string | string[] }[];
   batches: { title: string; times: { time: string; active: boolean }[] }[];
   pricelist: {
@@ -94,6 +97,17 @@ export default function CourseDetails() {
           </div>
           <BookNow course={course} locationData={LOCATION} />
         </div>
+        {course.promotion && (
+          <div className="bg-gray-100 border border-green-300 text-green-800 px-4 py-3 rounded relative flex gap-2">
+            <strong className="font-bold">Note: </strong>
+            <span
+              className="block sm:inline"
+              dangerouslySetInnerHTML={{
+                __html: mdToHtml(course.promoNote ?? ""),
+              }}
+            ></span>
+          </div>
+        )}
         <div>
           <h2 className="font-bold text-2xl">Course Details</h2>
           <p className="mt-2">{course.description}</p>

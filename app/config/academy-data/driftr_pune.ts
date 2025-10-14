@@ -40,6 +40,8 @@ export const DRIFT_PUNE = {
       title: "Level 1: Flat track training - Gears Not Included",
       img: "/images/general/flattrack1.webp",
       coursePayLink: "https://rzp.io/rzp/fQaTeet",
+      promotion: false,
+      promoNote: "",
       infoItems: [
         {
           question: "What i will learn?",
@@ -112,6 +114,8 @@ export const DRIFT_PUNE = {
       img: "/images/general/flattrack2.webp",
       level: "Intermediate",
       coursePayLink: "https://rzp.io/rzp/OmhBkQzm",
+      promotion: false,
+      promoNote: "",
       infoItems: [
         {
           question: "What i will learn?",
