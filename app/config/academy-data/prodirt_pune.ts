@@ -268,13 +268,13 @@ export const PRODIRT_PUNE = {
           title: "Individual Session",
           prices: [
             {
-              price: 5000,
-              discount: 5000,
-              duration: "Kawasaki Price: ₹5,000",
+              price: 10000,
+              // discount: 5000,
+              duration: "Price: ₹10,000 per person",
               minRiders: -1,
               maxRiders: -1,
               special: true,
-              spdesc: "Usual Price: ₹10,000",
+              // spdesc: "Usual Price: ₹10,000",
             },
           ],
         },
