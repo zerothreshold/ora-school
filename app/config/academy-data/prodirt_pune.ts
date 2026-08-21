@@ -536,15 +536,13 @@ export const PRODIRT_PUNE = {
       batches: [],
       pricelist: [
         {
-          title: "Offer Price",
+          title: "Price",
           prices: [
             {
-              price: 50400,
-              duration: "50,400 INR + 18% GST",
+              price: 63000,
+              duration: "63,000 INR + 18% GST",
               minRiders: -1,
               maxRiders: -1,
-              special: true,
-              spdesc: "Membership Value: 63,000 INR",
             },
           ],
         },
