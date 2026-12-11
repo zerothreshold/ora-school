@@ -1,68 +1,72 @@
-# Welcome to Remix!
+# School course shops
 
-- [Remix Docs](https://remix.run/docs)
-- [Netlify Functions Overview](https://docs.netlify.com/functions/overview)
+The online shops for the riding schools Offroad Academies runs. One codebase, deployed once per school:
 
-## Netlify Setup
+- `prodirtadventure.offroadacademies.com`, ProDirt Adventure
+- `tvs-driftr.offroadacademies.com`, TVS Drift-R School
 
-1. Install the [Netlify CLI](https://docs.netlify.com/cli/get-started/):
+The `SCHOOL_VALUE` environment variable picks which school a deploy renders. The home page is the course catalogue, with level filters and a price sort. Each course has a product page with its options, schedule and requirements, and a Book button that opens the course's Razorpay payment page.
 
-```sh
-npm i -g netlify-cli
-```
+Each site is branded as the school: its logo, its colour and its favicon. Offroad Academies appears only as "by Offroad Academies" under the logo and in the footer. The type and spacing come from the main site, [offroadacademies.com](https://offroadacademies.com) (the `oraapp` repo), and prices are set on race number plates in the school's colour.
 
-If you have previously installed the Netlify CLI, you should update it to the latest version:
+## Run it
 
 ```sh
-npm i -g netlify-cli@latest
+pnpm install
+cp .env.example .env   # set SCHOOL_VALUE
+pnpm dev               # http://localhost:5173
+pnpm typecheck
+pnpm build
 ```
 
-2. Sign up and log in to Netlify:
+To see another school without editing `.env`, set the variable for one run:
 
 ```sh
-netlify login
+SCHOOL_VALUE=driftr_pune pnpm dev
 ```
 
-3. Create a new site:
+`SCHOOL_VALUE` is one of `prodirtadventure`, `driftr_pune` or `mototrip_goa`.
+
+## Editing content
+
+Everything a rider reads lives in `app/data`:
+
+- `academies/prodirt.ts`, `academies/driftr.ts`, `academies/mototrip.ts` hold one school each: its brand colour, the intro and short facts under its name at the top of the home page, the course list heading, its photo, about text, address and every course with its prices, session times and Razorpay link.
+- `site.ts` holds the company details shared by every academy: phone, email, social links, legal pages, and the gear list most clinics reuse.
+- `types.ts` describes the shape. A typo in a field name or a missing price fails `pnpm typecheck`.
+
+A few rules the code depends on:
+
+- A clinic's `slug` is its URL (`/clinics/<slug>`). Changing it breaks links people have shared.
+- `legacyId` is the clinic's old URL (`/1`, `/2`). Those links redirect to the slug, so keep the numbers.
+- Mark a price group `addOn: true` when it is an extra such as a bike rental. Add-ons never count as the clinic's starting price.
+- Session times are 24-hour `"HH:MM"`. The page prints them in 12-hour form and draws the session chart from them.
+- The clinic note supports `**bold**` and nothing else.
+- Each price line is one purchase option on the course page. Keep them in step with the items on the course's Razorpay page, because riders pick the same option again there.
+- `brand.accent` is the school's colour and `brand.onAccent` the text colour that sits on it. Check the pair for contrast.
+- `catalog.highlights` takes up to three facts of a few words each. Phones show them side by side in three narrow columns, so a long one wraps to three lines and pushes the courses down.
+- The school's `photo` sits beside its name on wide screens and runs as a short strip above it on phones. If the crop cuts off the riders, set its `position`, as ProDirt does.
+- A photo that is artwork with text near its edges (such as the membership graphic) can set `contain` so cards show all of it on a flat colour instead of cropping it.
+
+## Adding or replacing photos
+
+Originals live in `assets/photos` and `assets/logos`, outside `public`, so they are never deployed. After adding or replacing one, run:
 
 ```sh
-netlify init
+node scripts/build-images.mjs
 ```
 
-## Development
+It needs ImageMagick 7 (`magick`). It writes WebP files at several widths to `public/images/photos`, a JPEG share card for each photo, resized logos (plus a white copy of each black logo, for the footer) to `public/images/logos`, each school's favicons to `public/favicons`, and `app/data/images.json`, which the page reads to build `srcset` and sizes. Commit the output. Then refer to the photo by its file name, without the extension, in the academy data.
 
-Ensure all packages are installed by running:
+## Where things live
 
-```sh
-npm install
-```
+- `app/routes`: the catalogue (home), course pages, legal pages, `sitemap.xml`, `robots.txt` and `favicon.ico`, which sends each school to its own icon. `$.tsx` catches every other path; it redirects old clinic links and returns a 404 for the rest.
+- `app/components`: the header and footer, the product card with its price plate, the buy box and the session chart.
+- `app/lib`: `academy.server.ts` reads `SCHOOL_VALUE` and is the only way routes get academy data, so the data stays on the server. The rest builds prices, page metadata, JSON-LD and cache headers.
+- `app/tailwind.css`: fonts, shared type classes, the price plate, buttons and the motion. The school colour arrives as the `--accent` CSS variable, set in `root.tsx`. Every animation is off for people who ask for reduced motion.
 
-Run
+## Deploying
 
-```sh
-netlify dev
-```
+Netlify builds with `npm run build` and serves `build/client`. Pages are server-rendered by a Netlify Function. They tell Netlify's CDN to keep a copy for a day, and each deploy clears the CDN, so a content change is live as soon as the deploy finishes. `netlify.toml` sets long cache lifetimes for fonts and fingerprinted assets, and a week for images.
 
-Open up [http://localhost:8888](http://localhost:8888), and you're ready to go!
-
-### Serve your site locally
-
-To serve your site locally in a production-like environment, run
-
-```sh
-netlify serve
-```
-
-Your site will be available at [http://localhost:8888](http://localhost:8888). Note that it will not auto-reload when you make changes.
-
-## Deployment
-
-There are two ways to deploy your app to Netlify, you can either link your app to your git repo and have it auto deploy changes to Netlify, or you can deploy your app manually. If you've followed the setup instructions already, all you need to do is run this:
-
-```sh
-# preview deployment
-netlify deploy --build
-
-# production deployment
-netlify deploy --build --prod
-```
+Set `SCHOOL_VALUE` in each Netlify site's environment variables.

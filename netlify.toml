@@ -6,11 +6,22 @@ publish = "build/client"
 command = "npm run dev"
 framework = "vite"
 
-# Set immutable caching for static files, because they have fingerprinted filenames
-
+# Vite fingerprints everything it emits into /assets, so a changed file always
+# gets a new name and the old one can be cached for good.
 [[headers]]
-for = "/build/*"
-
+for = "/assets/*"
 [headers.values]
+"Cache-Control" = "public, max-age=31536000, immutable"
 
-"Cache-Control" = "public, max-age=31560000, immutable"
+# Font files never change under the same name.
+[[headers]]
+for = "/fonts/*"
+[headers.values]
+"Cache-Control" = "public, max-age=31536000, immutable"
+
+# Photos and logos keep their names when replaced, so browsers check back
+# after a week.
+[[headers]]
+for = "/images/*"
+[headers.values]
+"Cache-Control" = "public, max-age=604800, stale-while-revalidate=2592000"

@@ -1,20 +1,26 @@
 import type { Config } from "tailwindcss";
 
+// White paper and ink type, as on the main site. The accent is the school's
+// own colour, set per deploy as CSS variables on <html> (see root.tsx), so the
+// same classes render ProDirt red or Drift-R blue.
 export default {
   content: ["./app/**/*.{js,ts,jsx,tsx}"],
-  prefix: "",
   theme: {
-    container: {
-      center: true,
-      padding: "2rem",
-      screens: {
-        "2xl": "1400px",
-      },
-    },
     extend: {
-      animation: {
-        "accordion-down": "accordion-down 0.2s ease-out",
-        "accordion-up": "accordion-up 0.2s ease-out",
+      colors: {
+        ink: "#0d0c0b",
+        bone: "#f2eee8",
+        dust: "#a39d94",
+        gravel: "#6b665f",
+        accent: "rgb(var(--accent) / <alpha-value>)",
+        "on-accent": "rgb(var(--on-accent) / <alpha-value>)",
+      },
+      fontFamily: {
+        sans: ["Barlow", "Barlow Fallback", "ui-sans-serif", "system-ui", "sans-serif"],
+        display: ["Barlow Condensed", "Barlow Condensed Fallback", "Arial Narrow", "sans-serif"],
+      },
+      maxWidth: {
+        page: "1400px",
       },
     },
   },

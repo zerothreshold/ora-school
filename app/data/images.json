@@ -1,0 +1,282 @@
+{
+  "photos": {
+    "advmem": {
+      "width": 1920,
+      "height": 1080,
+      "widths": [
+        480,
+        800,
+        1200,
+        1600,
+        1920
+      ],
+      "og": {
+        "width": 1200,
+        "height": 630
+      }
+    },
+    "buildconfidence": {
+      "width": 580,
+      "height": 360,
+      "widths": [
+        480,
+        580
+      ],
+      "og": {
+        "width": 580,
+        "height": 305
+      }
+    },
+    "collage1": {
+      "width": 1143,
+      "height": 620,
+      "widths": [
+        480,
+        800,
+        1143
+      ],
+      "og": {
+        "width": 1143,
+        "height": 600
+      }
+    },
+    "driftrbanner": {
+      "width": 2400,
+      "height": 1600,
+      "widths": [
+        480,
+        800,
+        1200,
+        1600,
+        2400
+      ],
+      "og": {
+        "width": 1200,
+        "height": 630
+      }
+    },
+    "driftskid": {
+      "width": 1500,
+      "height": 1000,
+      "widths": [
+        480,
+        800,
+        1200,
+        1500
+      ],
+      "og": {
+        "width": 1200,
+        "height": 630
+      }
+    },
+    "exp": {
+      "width": 540,
+      "height": 335,
+      "widths": [
+        480,
+        540
+      ],
+      "og": {
+        "width": 540,
+        "height": 284
+      }
+    },
+    "flattrack1": {
+      "width": 2400,
+      "height": 1600,
+      "widths": [
+        480,
+        800,
+        1200,
+        1600,
+        2400
+      ],
+      "og": {
+        "width": 1200,
+        "height": 630
+      }
+    },
+    "flattrack2": {
+      "width": 2400,
+      "height": 1601,
+      "widths": [
+        480,
+        800,
+        1200,
+        1600,
+        2400
+      ],
+      "og": {
+        "width": 1200,
+        "height": 630
+      }
+    },
+    "individualfeed": {
+      "width": 580,
+      "height": 360,
+      "widths": [
+        480,
+        580
+      ],
+      "og": {
+        "width": 580,
+        "height": 305
+      }
+    },
+    "kawasaki": {
+      "width": 1462,
+      "height": 817,
+      "widths": [
+        480,
+        800,
+        1200,
+        1462
+      ],
+      "og": {
+        "width": 1200,
+        "height": 630
+      }
+    },
+    "learnfund": {
+      "width": 580,
+      "height": 360,
+      "widths": [
+        480,
+        580
+      ],
+      "og": {
+        "width": 580,
+        "height": 305
+      }
+    },
+    "learning": {
+      "width": 1200,
+      "height": 800,
+      "widths": [
+        480,
+        800,
+        1200
+      ],
+      "og": {
+        "width": 1200,
+        "height": 630
+      }
+    },
+    "offroad": {
+      "width": 1200,
+      "height": 800,
+      "widths": [
+        480,
+        800,
+        1200
+      ],
+      "og": {
+        "width": 1200,
+        "height": 630
+      }
+    },
+    "para1": {
+      "width": 1920,
+      "height": 1280,
+      "widths": [
+        480,
+        800,
+        1200,
+        1600,
+        1920
+      ],
+      "og": {
+        "width": 1200,
+        "height": 630
+      }
+    },
+    "para2": {
+      "width": 961,
+      "height": 481,
+      "widths": [
+        480,
+        800,
+        961
+      ],
+      "og": {
+        "width": 961,
+        "height": 505
+      }
+    },
+    "ridingtech": {
+      "width": 580,
+      "height": 360,
+      "widths": [
+        480,
+        580
+      ],
+      "og": {
+        "width": 580,
+        "height": 305
+      }
+    },
+    "trials": {
+      "width": 1200,
+      "height": 800,
+      "widths": [
+        480,
+        800,
+        1200
+      ],
+      "og": {
+        "width": 1200,
+        "height": 630
+      }
+    }
+  },
+  "logos": {
+    "driftr-black": {
+      "width": 640,
+      "height": 330
+    },
+    "driftr-white": {
+      "width": 640,
+      "height": 330
+    },
+    "main-black": {
+      "width": 244,
+      "height": 30
+    },
+    "main-white": {
+      "width": 244,
+      "height": 30
+    },
+    "mototrip-black": {
+      "width": 550,
+      "height": 200
+    },
+    "mototrip-white": {
+      "width": 550,
+      "height": 200
+    },
+    "powerpart-black": {
+      "width": 504,
+      "height": 64
+    },
+    "powerpart-white": {
+      "width": 504,
+      "height": 64
+    },
+    "prodirt-black": {
+      "width": 640,
+      "height": 233
+    },
+    "prodirt-white": {
+      "width": 640,
+      "height": 233
+    },
+    "speedshop-black": {
+      "width": 295,
+      "height": 93
+    },
+    "speedshop-white": {
+      "width": 347,
+      "height": 107
+    }
+  }
+}
